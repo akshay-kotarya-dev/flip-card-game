@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+
+# Node.js / TypeScript
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.local
+
+# Large local media / recordings
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.docx
+# Unity (for Level 3+)
+unity-app/Library/
+unity-app/Temp/
+unity-app/Obj/
+unity-app/Build/
+unity-app/Builds/
+unity-app/Logs/
+unity-app/UserSettings/
+*.csproj
+*.sln
+*.apk
+*.aab
+*.keystore
