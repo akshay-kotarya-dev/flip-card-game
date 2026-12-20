@@ -1,0 +1,284 @@
+{
+  "version": "1.0",
+  "description": "Shared language-agnostic contract test cases for FLIP rules engine (executed by TypeScript Jest and Unity C# NUnit).",
+  "cases": [
+    {
+      "name": "Normal colour match advances turn clockwise",
+      "state": {
+        "mode": "CLASSIC",
+        "houseRules": { "stackDraw2": false, "strictWildDraw4": false, "turnTimerSec": 0, "pointsScoring": false },
+        "status": "PLAYING",
+        "players": [
+          { "id": "p0", "name": "A", "seat": 0, "team": null, "hand": [{ "id": "RED_7_1", "color": "RED", "value": "7" }, { "id": "BLUE_2_1", "color": "BLUE", "value": "2" }], "calledLastCard": false },
+          { "id": "p1", "name": "B", "seat": 1, "team": null, "hand": [{ "id": "GREEN_4_1", "color": "GREEN", "value": "4" }], "calledLastCard": false }
+        ],
+        "currentPlayerIndex": 0,
+        "direction": 1,
+        "drawPile": [],
+        "discardPile": [{ "id": "RED_5_1", "color": "RED", "value": "5" }],
+        "activeColor": "RED",
+        "pendingDrawCount": 0,
+        "drawnPlayableCardId": null,
+        "rngState": 100,
+        "turnCount": 0,
+        "winnerId": null,
+        "winningTeam": null,
+        "roundScores": {}
+      },
+      "move": { "type": "PLAY_CARD", "playerId": "p0", "cardId": "RED_7_1" },
+      "expect": {
+        "ok": true,
+        "currentPlayerIndex": 1,
+        "activeColor": "RED",
+        "topCardId": "RED_7_1",
+        "handCounts": { "p0": 1, "p1": 1 }
+      }
+    },
+    {
+      "name": "Rejects non-matching card with CARD_NOT_PLAYABLE",
+      "state": {
+        "mode": "CLASSIC",
+        "houseRules": { "stackDraw2": false, "strictWildDraw4": false, "turnTimerSec": 0, "pointsScoring": false },
+        "status": "PLAYING",
+        "players": [
+          { "id": "p0", "name": "A", "seat": 0, "team": null, "hand": [{ "id": "GREEN_2_1", "color": "GREEN", "value": "2" }], "calledLastCard": false },
+          { "id": "p1", "name": "B", "seat": 1, "team": null, "hand": [{ "id": "BLUE_9_1", "color": "BLUE", "value": "9" }], "calledLastCard": false }
+        ],
+        "currentPlayerIndex": 0,
+        "direction": 1,
+        "drawPile": [],
+        "discardPile": [{ "id": "RED_5_1", "color": "RED", "value": "5" }],
+        "activeColor": "RED",
+        "pendingDrawCount": 0,
+        "drawnPlayableCardId": null,
+        "rngState": 100,
+        "turnCount": 0,
+        "winnerId": null,
+        "winningTeam": null,
+        "roundScores": {}
+      },
+      "move": { "type": "PLAY_CARD", "playerId": "p0", "cardId": "GREEN_2_1" },
+      "expect": {
+        "ok": false,
+        "error": "CARD_NOT_PLAYABLE"
+      }
+    },
+    {
+      "name": "Reverse acts like Skip in a 2-player game",
+      "state": {
+        "mode": "CLASSIC",
+        "houseRules": { "stackDraw2": false, "strictWildDraw4": false, "turnTimerSec": 0, "pointsScoring": false },
+        "status": "PLAYING",
+        "players": [
+          { "id": "p0", "name": "A", "seat": 0, "team": null, "hand": [{ "id": "RED_REVERSE_1", "color": "RED", "value": "REVERSE" }, { "id": "BLUE_1_1", "color": "BLUE", "value": "1" }], "calledLastCard": false },
+          { "id": "p1", "name": "B", "seat": 1, "team": null, "hand": [{ "id": "BLUE_9_1", "color": "BLUE", "value": "9" }], "calledLastCard": false }
+        ],
+        "currentPlayerIndex": 0,
+        "direction": 1,
+        "drawPile": [],
+        "discardPile": [{ "id": "RED_5_1", "color": "RED", "value": "5" }],
+        "activeColor": "RED",
+        "pendingDrawCount": 0,
+        "drawnPlayableCardId": null,
+        "rngState": 100,
+        "turnCount": 0,
+        "winnerId": null,
+        "winningTeam": null,
+        "roundScores": {}
+      },
+      "move": { "type": "PLAY_CARD", "playerId": "p0", "cardId": "RED_REVERSE_1" },
+      "expect": {
+        "ok": true,
+        "currentPlayerIndex": 0,
+        "direction": -1,
+        "activeColor": "RED"
+      }
+    },
+    {
+      "name": "Reverse wraps backward to Seat 3 in a 4-player game",
+      "state": {
+        "mode": "CLASSIC",
+        "houseRules": { "stackDraw2": false, "strictWildDraw4": false, "turnTimerSec": 0, "pointsScoring": false },
+        "status": "PLAYING",
+        "players": [
+          { "id": "p0", "name": "A", "seat": 0, "team": null, "hand": [{ "id": "RED_REVERSE_1", "color": "RED", "value": "REVERSE" }, { "id": "BLUE_1_1", "color": "BLUE", "value": "1" }], "calledLastCard": false },
+          { "id": "p1", "name": "B", "seat": 1, "team": null, "hand": [{ "id": "BLUE_2_1", "color": "BLUE", "value": "2" }], "calledLastCard": false },
+          { "id": "p2", "name": "C", "seat": 2, "team": null, "hand": [{ "id": "BLUE_3_1", "color": "BLUE", "value": "3" }], "calledLastCard": false },
+          { "id": "p3", "name": "D", "seat": 3, "team": null, "hand": [{ "id": "BLUE_4_1", "color": "BLUE", "value": "4" }], "calledLastCard": false }
+        ],
+        "currentPlayerIndex": 0,
+        "direction": 1,
+        "drawPile": [],
+        "discardPile": [{ "id": "RED_5_1", "color": "RED", "value": "5" }],
+        "activeColor": "RED",
+        "pendingDrawCount": 0,
+        "drawnPlayableCardId": null,
+        "rngState": 100,
+        "turnCount": 0,
+        "winnerId": null,
+        "winningTeam": null,
+        "roundScores": {}
+      },
+      "move": { "type": "PLAY_CARD", "playerId": "p0", "cardId": "RED_REVERSE_1" },
+      "expect": {
+        "ok": true,
+        "currentPlayerIndex": 3,
+        "direction": -1
+      }
+    },
+    {
+      "name": "Skip jumps over next player",
+      "state": {
+        "mode": "CLASSIC",
+        "houseRules": { "stackDraw2": false, "strictWildDraw4": false, "turnTimerSec": 0, "pointsScoring": false },
+        "status": "PLAYING",
+        "players": [
+          { "id": "p0", "name": "A", "seat": 0, "team": null, "hand": [{ "id": "RED_SKIP_1", "color": "RED", "value": "SKIP" }, { "id": "BLUE_1_1", "color": "BLUE", "value": "1" }], "calledLastCard": false },
+          { "id": "p1", "name": "B", "seat": 1, "team": null, "hand": [{ "id": "BLUE_2_1", "color": "BLUE", "value": "2" }], "calledLastCard": false },
+          { "id": "p2", "name": "C", "seat": 2, "team": null, "hand": [{ "id": "BLUE_3_1", "color": "BLUE", "value": "3" }], "calledLastCard": false }
+        ],
+        "currentPlayerIndex": 0,
+        "direction": 1,
+        "drawPile": [],
+        "discardPile": [{ "id": "RED_5_1", "color": "RED", "value": "5" }],
+        "activeColor": "RED",
+        "pendingDrawCount": 0,
+        "drawnPlayableCardId": null,
+        "rngState": 100,
+        "turnCount": 0,
+        "winnerId": null,
+        "winningTeam": null,
+        "roundScores": {}
+      },
+      "move": { "type": "PLAY_CARD", "playerId": "p0", "cardId": "RED_SKIP_1" },
+      "expect": {
+        "ok": true,
+        "currentPlayerIndex": 2
+      }
+    },
+    {
+      "name": "Draw 2 stacking increments pendingDrawCount instead of immediate draw",
+      "state": {
+        "mode": "CLASSIC",
+        "houseRules": { "stackDraw2": true, "strictWildDraw4": false, "turnTimerSec": 0, "pointsScoring": false },
+        "status": "PLAYING",
+        "players": [
+          { "id": "p0", "name": "A", "seat": 0, "team": null, "hand": [{ "id": "RED_DRAW_2_1", "color": "RED", "value": "DRAW_2" }, { "id": "GREEN_1_1", "color": "GREEN", "value": "1" }], "calledLastCard": false },
+          { "id": "p1", "name": "B", "seat": 1, "team": null, "hand": [{ "id": "BLUE_DRAW_2_1", "color": "BLUE", "value": "DRAW_2" }], "calledLastCard": false }
+        ],
+        "currentPlayerIndex": 0,
+        "direction": 1,
+        "drawPile": [{ "id": "YELLOW_1_1", "color": "YELLOW", "value": "1" }, { "id": "YELLOW_2_1", "color": "YELLOW", "value": "2" }],
+        "discardPile": [{ "id": "RED_5_1", "color": "RED", "value": "5" }],
+        "activeColor": "RED",
+        "pendingDrawCount": 0,
+        "drawnPlayableCardId": null,
+        "rngState": 100,
+        "turnCount": 0,
+        "winnerId": null,
+        "winningTeam": null,
+        "roundScores": {}
+      },
+      "move": { "type": "PLAY_CARD", "playerId": "p0", "cardId": "RED_DRAW_2_1" },
+      "expect": {
+        "ok": true,
+        "currentPlayerIndex": 1,
+        "pendingDrawCount": 2,
+        "handCounts": { "p0": 1, "p1": 1 }
+      }
+    },
+    {
+      "name": "Wild requires chosenColor and updates activeColor",
+      "state": {
+        "mode": "CLASSIC",
+        "houseRules": { "stackDraw2": false, "strictWildDraw4": false, "turnTimerSec": 0, "pointsScoring": false },
+        "status": "PLAYING",
+        "players": [
+          { "id": "p0", "name": "A", "seat": 0, "team": null, "hand": [{ "id": "WILD_1", "color": "WILD", "value": "WILD" }, { "id": "GREEN_1_1", "color": "GREEN", "value": "1" }], "calledLastCard": false },
+          { "id": "p1", "name": "B", "seat": 1, "team": null, "hand": [{ "id": "BLUE_2_1", "color": "BLUE", "value": "2" }], "calledLastCard": false }
+        ],
+        "currentPlayerIndex": 0,
+        "direction": 1,
+        "drawPile": [],
+        "discardPile": [{ "id": "RED_5_1", "color": "RED", "value": "5" }],
+        "activeColor": "RED",
+        "pendingDrawCount": 0,
+        "drawnPlayableCardId": null,
+        "rngState": 100,
+        "turnCount": 0,
+        "winnerId": null,
+        "winningTeam": null,
+        "roundScores": {}
+      },
+      "move": { "type": "PLAY_CARD", "playerId": "p0", "cardId": "WILD_1", "chosenColor": "YELLOW" },
+      "expect": {
+        "ok": true,
+        "activeColor": "YELLOW",
+        "currentPlayerIndex": 1
+      }
+    },
+    {
+      "name": "Strict Wild Draw 4 rejects when player holds activeColor",
+      "state": {
+        "mode": "CLASSIC",
+        "houseRules": { "stackDraw2": false, "strictWildDraw4": true, "turnTimerSec": 0, "pointsScoring": false },
+        "status": "PLAYING",
+        "players": [
+          { "id": "p0", "name": "A", "seat": 0, "team": null, "hand": [{ "id": "WILD_DRAW_4_1", "color": "WILD", "value": "WILD_DRAW_4" }, { "id": "RED_2_1", "color": "RED", "value": "2" }], "calledLastCard": false },
+          { "id": "p1", "name": "B", "seat": 1, "team": null, "hand": [{ "id": "BLUE_2_1", "color": "BLUE", "value": "2" }], "calledLastCard": false }
+        ],
+        "currentPlayerIndex": 0,
+        "direction": 1,
+        "drawPile": [],
+        "discardPile": [{ "id": "RED_5_1", "color": "RED", "value": "5" }],
+        "activeColor": "RED",
+        "pendingDrawCount": 0,
+        "drawnPlayableCardId": null,
+        "rngState": 100,
+        "turnCount": 0,
+        "winnerId": null,
+        "winningTeam": null,
+        "roundScores": {}
+      },
+      "move": { "type": "PLAY_CARD", "playerId": "p0", "cardId": "WILD_DRAW_4_1", "chosenColor": "BLUE" },
+      "expect": {
+        "ok": false,
+        "error": "WILD_DRAW_4_NOT_ALLOWED"
+      }
+    },
+    {
+      "name": "2v2 Team Mode finishes game and awards winningTeam when one partner empties hand",
+      "state": {
+        "mode": "TEAM_2V2",
+        "houseRules": { "stackDraw2": false, "strictWildDraw4": false, "turnTimerSec": 0, "pointsScoring": false },
+        "status": "PLAYING",
+        "players": [
+          { "id": "p0", "name": "A", "seat": 0, "team": 0, "hand": [{ "id": "RED_7_1", "color": "RED", "value": "7" }], "calledLastCard": true },
+          { "id": "p1", "name": "B", "seat": 1, "team": 1, "hand": [{ "id": "BLUE_2_1", "color": "BLUE", "value": "2" }], "calledLastCard": false },
+          { "id": "p2", "name": "C", "seat": 2, "team": 0, "hand": [{ "id": "GREEN_3_1", "color": "GREEN", "value": "3" }], "calledLastCard": false },
+          { "id": "p3", "name": "D", "seat": 3, "team": 1, "hand": [{ "id": "YELLOW_4_1", "color": "YELLOW", "value": "4" }], "calledLastCard": false }
+        ],
+        "currentPlayerIndex": 0,
+        "direction": 1,
+        "drawPile": [],
+        "discardPile": [{ "id": "RED_5_1", "color": "RED", "value": "5" }],
+        "activeColor": "RED",
+        "pendingDrawCount": 0,
+        "drawnPlayableCardId": null,
+        "rngState": 100,
+        "turnCount": 0,
+        "winnerId": null,
+        "winningTeam": null,
+        "roundScores": {}
+      },
+      "move": { "type": "PLAY_CARD", "playerId": "p0", "cardId": "RED_7_1" },
+      "expect": {
+        "ok": true,
+        "status": "FINISHED",
+        "winnerId": "p0",
+        "winningTeam": 0
+      }
+    }
+  ]
+}
+
