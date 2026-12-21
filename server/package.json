@@ -8,7 +8,10 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc",
     "test:coverage": "jest --coverage",
-    "simulate": "tsx src/bots/simulator.ts"
+    "simulate": "tsx src/bots/simulator.ts",
+    "dev": "tsx src/server/index.ts",
+    "start": "node dist/src/server/index.js",
+    "simulate:online": "tsx src/bots/onlineBots.ts"
   },
   "keywords": [],
   "author": "",
@@ -17,6 +20,7 @@
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
     "@types/ws": "^8.18.2",
     "jest": "^30.5.2",
     "ts-jest": "^29.4.15",
@@ -24,6 +28,8 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "ioredis": "^6.2.0",
+    "pg": "^8.23.1",
     "ws": "^8.23.4"
   }
 }
